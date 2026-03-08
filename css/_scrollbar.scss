@@ -1,5 +1,9 @@
-﻿[data-bs-theme=light] {
-    // Customize the scroll bar
+﻿$primary_light: rgba(var(--bs-primary-rgb), 1);
+$primary_dim: rgba(var(--bs-primary-rgb), .8);
+$light: rgba(#fff, 1);
+$dim: rgba(#fff, .8);
+
+[data-bs-theme=light] {
     ::-webkit-scrollbar {
         // Track
         &-track {
@@ -7,14 +11,32 @@
         }
         // Handle
         &-thumb {
-            background: rgba(var(--bs-primary-rgb), .8);
+            background: $primary_dim;
             // Handle on hover
             &:hover {
-                background-color: rgba(var(--bs-primary-rgb), 1);
+                background-color: $primary_light;
+            }
+        }
+        //Buttons
+        &-button:single-button {
+            //Up
+            &:vertical:decrement {
+                border-color: transparent transparent $primary_dim transparent;
+
+                &:hover {
+                    border-color: transparent transparent $primary_light transparent;
+                }
+            }
+            //Down
+            &:vertical:increment {
+                border-color: $primary_dim transparent transparent transparent;
+
+                &:hover {
+                    border-color: $primary_light transparent transparent transparent;
+                }
             }
         }
     }
-    // End custom scroll bar styles
 }
 
 [data-bs-theme=dark] {
@@ -25,10 +47,29 @@
         }
         // Handle
         &-thumb {
-            background: rgba(#fff, .8);
+            background: $dim;
             // Handle on hover
             &:hover {
-                background-color: rgba(#fff, 1);
+                background-color: $light;
+            }
+        }
+        //Buttons
+        &-button:single-button {
+            //Up
+            &:vertical:decrement {
+                border-color: transparent transparent $dim transparent;
+
+                &:hover {
+                    border-color: transparent transparent $light transparent;
+                }
+            }
+            //Down
+            &:vertical:increment {
+                border-color: $dim transparent transparent transparent;
+
+                &:hover {
+                    border-color: $light transparent transparent transparent;
+                }
             }
         }
     }
@@ -44,8 +85,33 @@
     // Handle
     &-thumb {
         border-radius: 10px;
-        //&:hover {
-        //    cursor: ns-resize;
-        //}
+
+        &:hover {
+            cursor: default;
+        }
+    }
+    // Buttons
+    &-button:single-button {
+        background-color: transparent; //#bbbbbb;
+        display: block;
+        border-style: solid;
+        height: 13px;
+        width: 16px;
+        // Up
+        &:vertical:decrement {
+            border-width: 0 8px 8px 8px;
+
+            &:hover {
+                cursor: default;
+            }
+        }
+        // Down
+        &:vertical:increment {
+            border-width: 8px 8px 0 8px;
+
+            &:hover {
+                cursor: default;
+            }
+        }
     }
 }
